@@ -1,0 +1,7 @@
+{
+  "name": "forge-sandbox",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "bun test" },
+  "packageManager": "bun@1.4.4"
+}
