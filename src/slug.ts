@@ -5,6 +5,7 @@ export function slug(title: string, max = 40): string {
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, max);
+    .replace(/^-/, "")
+    .slice(0, max)
+    .replace(/-$/, "");
 }

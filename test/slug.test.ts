@@ -23,3 +23,8 @@ test("titles without accents are unchanged", () => {
 test("limits the length", () => {
   expect(slug("a".repeat(60))).toBe("a".repeat(40));
 });
+
+test("never ends in a hyphen when cut at a word break", () => {
+  expect(slug("one two three", 4)).toBe("one");
+  expect(slug("one two", 7)).toBe("one-two");
+});
