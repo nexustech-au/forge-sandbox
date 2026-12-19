@@ -19,3 +19,7 @@ test("titles without accents are unchanged", () => {
   expect(slug("  Add 2 new APIs -- now  ")).toBe("add-2-new-apis-now");
   expect(slug("日本語 title")).toBe("title");
 });
+
+test("limits the length", () => {
+  expect(slug("a".repeat(60))).toBe("a".repeat(40));
+});
