@@ -1,0 +1,31 @@
+name: Publish
+
+# Runs when a GitHub release is published, as the Forge expects. This sandbox
+# publishes nothing: it checks the tag matches the package and prints it.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun test
+      - name: Check the tag matches the package
+        run: |
+          version="$(bun -e "console.log(require('./packages/hello/package.json').version)")"
+          if [ "$GITHUB_REF_NAME" != "forge-sandbox-hello-v$version" ]; then
+            echo "Release tag $GITHUB_REF_NAME doesn't match version $version"
+            exit 1
+          fi
+          echo "Would publish @nexustech/forge-sandbox-hello $version"
