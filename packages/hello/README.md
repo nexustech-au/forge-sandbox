@@ -6,4 +6,5 @@ A package for trying the Forge's releases. Its publish workflow only prints what
 import { hello } from "@nexustech/forge-sandbox-hello";
 
 hello("Ada"); // "Hello, Ada."
+hello("Ada", "Good morning"); // "Good morning, Ada."
 ```
