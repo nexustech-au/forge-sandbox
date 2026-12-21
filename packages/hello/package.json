@@ -1,7 +1,7 @@
 {
   "name": "@nexustech/forge-sandbox-hello",
   "version": "0.1.0",
-  "description": "A package for trying the Forge's releases. It is never published.",
+  "description": "Says hello. A small package for trying the Forge's releases.",
   "type": "module",
   "exports": "./src/index.ts",
   "files": ["src"]
